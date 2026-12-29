@@ -42,7 +42,7 @@ export function CountUp({ value, duration = 600, decimals }: { value: ReactNode;
     const b = target.n;
     let raf = 0;
     const tick = (now: number) => {
-      const p = Math.min(1, (now - start) / duration);
+      const p = Math.max(0, Math.min(1, (now - start) / duration)); // a frame can be stamped before start
       const at = a + (b - a) * (1 - Math.pow(1 - p, 3));
       from.current = at; // a cancelled run continues from here (StrictMode runs effects twice in dev)
       setShown(at);
