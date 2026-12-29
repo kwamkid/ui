@@ -16,7 +16,6 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./styles.css": "./dist/index.css",
     "./motion": {
       "types": "./dist/motion.d.ts",
       "import": "./dist/motion.js"
