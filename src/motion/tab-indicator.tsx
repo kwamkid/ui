@@ -19,10 +19,16 @@ export function TabIndicator({
 }) {
   const [box, setBox] = useState<{ x: number; w: number } | null>(null);
   const ready = useRef(false);
+  // Inside the container this layout effect runs before React attaches the container's ref on first mount;
+  // one synchronous re-run then finds it.
+  const [attempt, setAttempt] = useState(0);
 
   useLayoutEffect(() => {
     const root = containerRef.current;
-    if (!root) return;
+    if (!root) {
+      if (attempt === 0) setAttempt(1);
+      return;
+    }
     const measure = () => {
       const el = root.querySelector<HTMLElement>(`[data-tab-key="${String(activeKey)}"]`);
       if (!el) return setBox(null);
@@ -36,7 +42,7 @@ export function TabIndicator({
       ro.disconnect();
       cancelAnimationFrame(id);
     };
-  }, [containerRef, activeKey]);
+  }, [containerRef, activeKey, attempt]);
 
   if (!box) return null;
   return (
