@@ -43,15 +43,13 @@ export function CountUp({ value, duration = 600, decimals }: { value: ReactNode;
     let raf = 0;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
-      setShown(a + (b - a) * (1 - Math.pow(1 - p, 3)));
+      const at = a + (b - a) * (1 - Math.pow(1 - p, 3));
+      from.current = at; // a cancelled run continues from here (StrictMode runs effects twice in dev)
+      setShown(at);
       if (p < 1) raf = requestAnimationFrame(tick);
-      else from.current = b;
     };
     raf = requestAnimationFrame(tick);
-    return () => {
-      cancelAnimationFrame(raf);
-      from.current = b;
-    };
+    return () => cancelAnimationFrame(raf);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target?.n]);
 
