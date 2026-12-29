@@ -61,6 +61,7 @@
   --m-confetti-3: #9c1acf;
   --m-confetti-4: #16a34a;
   --m-confetti-5: #0ea5e9;
+  --m-toast-bottom: 0px; /* app sets this to its bottom tab bar / sticky bar height so toasts sit above it */
   --m-z-sheet: 60;
   --m-z-pop: 70;       /* above app bars (sticky headers, tab bars), below toasts */
 }
