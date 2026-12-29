@@ -1,9 +1,12 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Collapse, FadeSwap, NAV_BACK, NAV_FORWARD, PageTransition, Pressable, Reveal, Skeleton,
-  TabIndicator, haptic, navigateWithTransition, setMotionPreference, usePrefersReducedMotion,
+  AccordionItem, Checkbox, Collapse, CountBadge, CountUp, FadeSwap, NAV_BACK, NAV_FORWARD, PageTransition,
+  Pressable, Progress, ProgressRing, RadioGroup, Reveal, SegmentedControl, Skeleton, Spinner, SuccessCheck,
+  SwipeConfirm, Switch, SwitchRow, TabIndicator, confetti, haptic, navigateWithTransition, setMotionPreference,
+  successCheck, usePrefersReducedMotion, useReplay, useShake,
 } from "../src/motion";
+import { Menu, Popover, SideDrawer, Tooltip, TooltipProvider } from "../src/motion/overlay";
 import { Sheet } from "../src/motion/sheet";
 import { AnimatedList, MotionProvider } from "../src/motion/list";
 import { Toaster, toast } from "../src/motion/toast";
@@ -26,7 +29,7 @@ const TABS = [
   { key: "chat", label: "แชท" },
   { key: "ship", label: "แพ็ก&ส่ง" },
   { key: "pc", label: "PC" },
-  { key: "more", label: "เพิ่มเติม" },
+  { key: "more", label: "ชุด UI" },
 ];
 
 function App() {
@@ -93,14 +96,12 @@ function App() {
           </PageTransition>
         ) : tab === "more" ? (
           <PageTransition key="more"><MoreScreen /></PageTransition>
+        ) : tab === "chat" ? (
+          <PageTransition key="chat"><ChatScreen /></PageTransition>
+        ) : tab === "ship" ? (
+          <PageTransition key="ship"><ShipScreen /></PageTransition>
         ) : (
-          <PageTransition key={tab}>
-            <section className="stack">
-              {[0, 1, 2].map((i) => (
-                <Reveal key={i} index={i} className="card">หน้า “{TABS.find((t) => t.key === tab)!.label}” ตัวอย่างการ์ด {i + 1}</Reveal>
-              ))}
-            </section>
-          </PageTransition>
+          <PageTransition key="pc"><PcScreen /></PageTransition>
         )}
       </main>
 
@@ -173,11 +174,168 @@ function OrderDetail({ order, onShip }: { order: Order; onShip: () => void }) {
   );
 }
 
+function ChatScreen() {
+  const [waiting, setWaiting] = useState(3);
+  const bell = useReplay(waiting, "m-bell");
+  return (
+    <section className="stack">
+      <div className="card row-between">
+        <div className="row-gap">
+          <svg className={`bell ${bell}`} width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></svg>
+          <strong>รอตอบ</strong>
+          <CountBadge count={waiting} />
+        </div>
+        <Pressable className="btn small" onClick={() => setWaiting((n) => n + 1)}>มีแชทใหม่เข้า</Pressable>
+      </div>
+      {["คุณนิด", "คุณบี", "ร้านใจดี"].map((n, i) => (
+        <Reveal key={n} index={i} className="card row-between">
+          <div className="order-main"><strong>{n}</strong><span className="muted">สนใจสินค้าตัวนี้ค่ะ ยังมีของไหม</span></div>
+          <Menu
+            trigger={<button className="icon-btn" aria-label="เพิ่มเติม">⋯</button>}
+            items={[
+              { label: "ตอบด้วยข้อความสำเร็จรูป", onSelect: () => toast("เลือกข้อความแล้ว") },
+              { label: "เปิดบิลจากแชทนี้", onSelect: () => toast("เปิดบิลแล้ว") },
+              "separator",
+              { label: "ซ่อนแชท", danger: true, onSelect: () => toast("ซ่อนแล้ว") },
+            ]}
+          />
+        </Reveal>
+      ))}
+      <div className="card row-gap">
+        <Popover trigger={<button className="btn">ดูข้อมูลลูกค้า</button>}>
+          <strong>คุณนิด</strong>
+          <p className="muted" style={{ margin: "4px 0 0" }}>ซื้อแล้ว 4 ครั้ง · ยอดรวม ฿8,420</p>
+        </Popover>
+        <Tooltip content="วางเมาส์ค้างเพื่อดูคำอธิบาย (คอม)">
+          <button className="btn">ชี้เพื่อดู tooltip</button>
+        </Tooltip>
+      </div>
+    </section>
+  );
+}
+
+function ShipScreen() {
+  const items = ["SO-1101 · Flash", "SO-1102 · Kerry", "SO-1103 · Flash", "SO-1104 · ไปรษณีย์"];
+  const [sel, setSel] = useState<string[]>([]);
+  const [carrier, setCarrier] = useState<"all" | "flash" | "kerry">("all");
+  const [printing, setPrinting] = useState<number | null>(null);
+  const all = sel.length === items.length;
+  const print = () => {
+    setPrinting(0);
+    let p = 0;
+    const id = setInterval(() => {
+      p += 20;
+      setPrinting(p);
+      if (p >= 100) { clearInterval(id); setTimeout(() => { setPrinting(null); toast.success(`ปริ้นใบปะหน้า ${sel.length} ใบแล้ว`); }, 300); }
+    }, 250);
+  };
+  return (
+    <section className="stack">
+      <SegmentedControl
+        fullWidth
+        value={carrier}
+        onValueChange={setCarrier}
+        options={[{ value: "all", label: "ทั้งหมด" }, { value: "flash", label: "Flash" }, { value: "kerry", label: "Kerry" }]}
+      />
+      <div className="card stack-sm">
+        <Checkbox
+          checked={all}
+          indeterminate={sel.length > 0 && !all}
+          onCheckedChange={(c) => setSel(c ? items : [])}
+          label={<strong>เลือกทั้งหมด ({sel.length}/{items.length})</strong>}
+        />
+        {items.map((it) => (
+          <Checkbox key={it} checked={sel.includes(it)} onCheckedChange={(c) => setSel((s) => (c ? [...s, it] : s.filter((x) => x !== it)))} label={it} />
+        ))}
+      </div>
+      {printing != null ? (
+        <div className="card stack-sm"><span className="muted">กำลังสร้างใบปะหน้า… {printing}%</span><Progress value={printing} /></div>
+      ) : (
+        <Pressable className="btn primary" disabled={!sel.length} onClick={print}>ปริ้นใบปะหน้า ({sel.length})</Pressable>
+      )}
+      <div className="card stack-sm"><span className="muted">กำลังซิงค์ออเดอร์จาก Shopee</span><Progress /></div>
+    </section>
+  );
+}
+
+function PcScreen() {
+  const [sales, setSales] = useState(18450);
+  const [saved, setSaved] = useState(false);
+  return (
+    <section className="stack">
+      <div className="card row-between">
+        <div className="stack-sm">
+          <span className="muted">ยอดขายวันนี้</span>
+          <span className="big">฿<CountUp value={sales} /></span>
+        </div>
+        <ProgressRing value={sales / 30000} size={72} label="ถึงเป้า"><span>{Math.round((sales / 30000) * 100)}%</span></ProgressRing>
+      </div>
+      <Pressable className="btn" onClick={() => setSales((s) => s + 1290)}>+ คีย์ขาย ฿1,290</Pressable>
+      {saved ? (
+        <Reveal variant="pop" className="card center stack-sm" style={{ alignItems: "center" }}>
+          <SuccessCheck />
+          <strong>บันทึกยอดขายวันนี้แล้ว</strong>
+          <Pressable className="btn" onClick={() => setSaved(false)}>ขายต่อ</Pressable>
+        </Reveal>
+      ) : (
+        <SwipeConfirm label="ปัดเพื่อปิดยอดวันนี้" onConfirm={() => { successCheck(); setTimeout(() => setSaved(true), 600); }} />
+      )}
+    </section>
+  );
+}
+
 function MoreScreen() {
   const reduced = usePrefersReducedMotion();
   const [dark, setDark] = useState(false);
+  const [notify, setNotify] = useState(true);
+  const [sound, setSound] = useState(false);
+  const [round, setRound] = useState<"day" | "week" | "month">("day");
+  const [pay, setPay] = useState<"cash" | "transfer" | "card">("cash");
+  const [drawer, setDrawer] = useState(false);
+  const [code, setCode] = useState("");
+  const [shakeCls, shake] = useShake();
   return (
     <section className="stack">
+      <div className="card stack-sm">
+        <strong>สวิตช์</strong>
+        <SwitchRow label="แจ้งเตือนออเดอร์ใหม่" description="เด้งที่มือถือทุกครั้งที่มีออเดอร์" checked={notify} onCheckedChange={setNotify} />
+        <SwitchRow label="เสียงตอนสแกน" checked={sound} onCheckedChange={setSound} />
+        <div className="row-gap"><Switch size="sm" checked={sound} onCheckedChange={setSound} label="ขนาดเล็ก" /><span className="muted">ขนาดเล็ก</span><Switch checked disabled onCheckedChange={() => {}} label="ปิดใช้" /><span className="muted">ปิดใช้</span></div>
+      </div>
+      <div className="card stack-sm">
+        <strong>เลือกช่วง (Segmented)</strong>
+        <SegmentedControl value={round} onValueChange={setRound} options={[{ value: "day", label: "วันนี้" }, { value: "week", label: "สัปดาห์" }, { value: "month", label: "เดือน" }]} />
+        <strong>ช่องทางชำระ (Radio)</strong>
+        <RadioGroup value={pay} onValueChange={setPay} options={[{ value: "cash", label: "เงินสด" }, { value: "transfer", label: "โอน" }, { value: "card", label: "บัตร" }]} />
+      </div>
+      <div className="card">
+        <AccordionItem title={<strong>ที่อยู่จัดส่ง</strong>}><p className="muted">99/1 ถนนสุขุมวิท กรุงเทพฯ 10110</p></AccordionItem>
+        <AccordionItem title={<strong>หมายเหตุ</strong>}><p className="muted">ห่อของขวัญ แนบการ์ด</p></AccordionItem>
+      </div>
+      <div className="card stack-sm">
+        <strong>กรอกผิดแล้วสั่น</strong>
+        <div className="row-gap">
+          <input className={`field grow ${shakeCls}`} placeholder="รหัสส่วนลด (ลองพิมพ์อะไรก็ได้)" value={code} onChange={(e) => setCode(e.target.value)} />
+          <Pressable className="btn" onClick={() => (code === "AOO" ? toast.success("ใช้โค้ดได้") : shake())}>ใช้</Pressable>
+        </div>
+      </div>
+      <div className="card stack-sm">
+        <strong>อื่น ๆ</strong>
+        <div className="row-gap">
+          <Pressable className="btn" onClick={() => confetti()}>พลุ (อนุมัติแล้ว)</Pressable>
+          <Pressable className="btn" onClick={() => successCheck()}>เช็คถูกกลางจอ</Pressable>
+          <Pressable className="btn m-pulse" onClick={() => toast("ถึงเวลาเช็คอิน")}>ปุ่มหายใจ</Pressable>
+          <Pressable className="btn" onClick={() => setDrawer(true)}>เมนูข้าง</Pressable>
+          <Spinner />
+        </div>
+      </div>
+      <SideDrawer open={drawer} onOpenChange={setDrawer}>
+        <div className="stack-sm" style={{ padding: 16 }}>
+          <strong>เมนูทั้งหมด</strong>
+          {["ลูกค้า", "สินค้า", "สต็อก", "รายงาน", "ตั้งค่า"].map((m) => <Pressable key={m} className="option">{m}</Pressable>)}
+          <span className="muted">ปัดไปทางซ้ายเพื่อปิด</span>
+        </div>
+      </SideDrawer>
       <div className="card stack-sm">
         <strong>ลดการเคลื่อนไหว</strong>
         <span className="muted">ตอนนี้: {reduced ? "เปิด (เหลือแค่จางเข้า-ออก ไม่เลื่อน)" : "ปิด"}</span>
@@ -204,7 +362,9 @@ function MoreScreen() {
 
 createRoot(document.getElementById("root")!).render(
   <MotionProvider>
-    <App />
-    <Toaster />
+    <TooltipProvider>
+      <App />
+      <Toaster />
+    </TooltipProvider>
   </MotionProvider>,
 );

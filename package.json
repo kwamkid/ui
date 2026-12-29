@@ -25,6 +25,10 @@
       "types": "./dist/motion-sheet.d.ts",
       "import": "./dist/motion-sheet.js"
     },
+    "./motion/overlay": {
+      "types": "./dist/motion-overlay.d.ts",
+      "import": "./dist/motion-overlay.js"
+    },
     "./motion/list": {
       "types": "./dist/motion-list.d.ts",
       "import": "./dist/motion-list.js"

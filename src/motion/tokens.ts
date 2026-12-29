@@ -2,15 +2,16 @@
  * JS access to the motion tokens. motion.css is the single source: JS reads the
  * CSS variables at runtime, so a value is changed in ONE place.
  */
-export type MotionToken = "instant" | "fast" | "base" | "slow" | "page";
-export type MotionEase = "out" | "in" | "standard" | "sheet";
+export type MotionToken = "instant" | "fast" | "base" | "slow" | "pop" | "page";
+export type MotionEase = "out" | "in" | "standard" | "sheet" | "pop";
 
-const FALLBACK_MS: Record<MotionToken, number> = { instant: 90, fast: 150, base: 220, slow: 320, page: 340 };
+const FALLBACK_MS: Record<MotionToken, number> = { instant: 100, fast: 120, base: 200, slow: 320, pop: 420, page: 320 };
 const FALLBACK_EASE: Record<MotionEase, [number, number, number, number]> = {
   out: [0.22, 1, 0.36, 1],
   in: [0.4, 0, 1, 1],
-  standard: [0.2, 0, 0, 1],
+  standard: [0.65, 0, 0.35, 1],
   sheet: [0.32, 0.72, 0, 1],
+  pop: [0.34, 1.56, 0.64, 1],
 };
 
 function cssVar(name: string): string {

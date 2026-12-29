@@ -27,3 +27,7 @@ body { margin:0; background:var(--bg-app); color:var(--fg-1); font: 16px/1.5 "Su
 .tab { position:relative; z-index:1; flex:1; min-height:48px; border:0; background:transparent; color:var(--fg-3); font:inherit; font-size:15px; cursor:pointer; border-radius:999px; }
 .tab.on { color:var(--fg-1); font-weight:600; }
 .sk { height:16px; } .w40{width:40%} .w60{width:60%} .w80{width:80%}
+.row-between { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.row-gap { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.bell { display:inline-block; font-size:20px; }
+.btn:disabled { opacity:.5; }

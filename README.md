@@ -75,7 +75,8 @@ import "@kwamkid/ui/motion.css";
 
 | Import | Needs (optional peer) | Gives |
 |---|---|---|
-| `@kwamkid/ui/motion` | — | `Pressable` / `PRESSABLE_CLASS`, `Reveal`, `Collapse`, `FadeSwap`, `Skeleton`, `PageTransition`, `navigateWithTransition`, `TabIndicator`, `haptic`, `usePrefersReducedMotion`, `setMotionPreference`, `motionMs/Ease/Distance`, `NAV_FORWARD/NAV_BACK` |
+| `@kwamkid/ui/motion` | — | press: `Pressable` / `PRESSABLE_CLASS` · controls: `Switch`, `SwitchRow`, `Checkbox`, `RadioGroup`, `SegmentedControl`, `AccordionItem`, `Progress`, `Spinner`, `CountBadge` · feedback: `CountUp`, `ProgressRing`, `SwipeConfirm`, `SuccessCheck`, `successCheck()`, `confetti()`, `useShake`, `useReplay` (+ `.m-bell` `.m-pulse` `.m-pop-in`) · layout: `Reveal`, `Collapse`, `FadeSwap`, `Skeleton`, `PageTransition`, `navigateWithTransition`, `TabIndicator` · utils: `haptic`, `usePrefersReducedMotion`, `setMotionPreference`, `motionMs/Ease/Distance`, `NAV_FORWARD/NAV_BACK` |
+| `@kwamkid/ui/motion/overlay` | `@base-ui/react` | `Popover`, `Menu`, `Tooltip` + `TooltipProvider`, `SideDrawer` |
 | `@kwamkid/ui/motion/sheet` | `@base-ui/react` | `Sheet` — bottom sheet on phones (swipe down, keyboard + safe-area aware), centred dialog from 640px |
 | `@kwamkid/ui/motion/list` | `motion` | `MotionProvider`, `AnimatedList` — rows enter / collapse out / reflow |
 | `@kwamkid/ui/motion/toast` | `sonner` | `Toaster`, `toast` |

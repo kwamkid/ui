@@ -19,6 +19,7 @@ export default defineConfig({
     index: "src/index.ts",
     motion: "src/motion/index.ts",
     "motion-sheet": "src/motion/sheet.tsx",
+    "motion-overlay": "src/motion/overlay.tsx",
     "motion-list": "src/motion/list.tsx",
     "motion-toast": "src/motion/toast.tsx",
     "motion-number": "src/motion/number.tsx",
