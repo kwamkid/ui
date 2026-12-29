@@ -59,3 +59,27 @@ pnpm publish        # needs ~/.npmrc with a GitHub PAT that has write:packages
 
 Publishing requires `~/.npmrc` (or env) with a GitHub PAT that has
 `write:packages`. Bump `version` in package.json before each publish.
+
+---
+
+## Motion layer — `@kwamkid/ui/motion` (0.2.0)
+
+One motion system for every kwamkid/aoo app: calm, app-like, reduced-motion aware.
+Rules and when-to-use-what: `aoo-techstack/ui/MOTION.md`.
+
+```tsx
+// root layout, once
+import "@kwamkid/ui/motion.css";
+<body className="m-app">            {/* native-feeling taps everywhere */}
+```
+
+| Import | Needs (optional peer) | Gives |
+|---|---|---|
+| `@kwamkid/ui/motion` | — | `Pressable` / `PRESSABLE_CLASS`, `Reveal`, `Collapse`, `FadeSwap`, `Skeleton`, `PageTransition`, `navigateWithTransition`, `TabIndicator`, `haptic`, `usePrefersReducedMotion`, `setMotionPreference`, `motionMs/Ease/Distance`, `NAV_FORWARD/NAV_BACK` |
+| `@kwamkid/ui/motion/sheet` | `@base-ui/react` | `Sheet` — bottom sheet on phones (swipe down, keyboard + safe-area aware), centred dialog from 640px |
+| `@kwamkid/ui/motion/list` | `motion` | `MotionProvider`, `AnimatedList` — rows enter / collapse out / reflow |
+| `@kwamkid/ui/motion/toast` | `sonner` | `Toaster`, `toast` |
+| `@kwamkid/ui/motion/number` | `@number-flow/react` | `NumberTicker`, `MoneyTicker` (th-TH) |
+
+Theme: override the `--m-*` variables (colours, durations) in the app's globals — never per page.
+Demo: `pnpm demo`, then serve `demo/` (e.g. `python3 -m http.server 4799 -d demo`) and open `/index.html`.
