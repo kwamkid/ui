@@ -1,6 +1,6 @@
 {
   "name": "@kwamkid/ui",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Shared React UI components (image cropper, motion layer) for kwamkid projects.",
   "type": "module",
   "license": "UNLICENSED",

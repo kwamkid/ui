@@ -128,6 +128,7 @@ function App() {
 function OrderDetail({ order, onShip }: { order: Order; onShip: () => void }) {
   const [loading, setLoading] = useState(true);
   const [sheet, setSheet] = useState(false);
+  const [picker, setPicker] = useState(false);
   const [more, setMore] = useState(false);
   useState(() => setTimeout(() => setLoading(false), 900));
   return (
@@ -168,7 +169,15 @@ function OrderDetail({ order, onShip }: { order: Order; onShip: () => void }) {
             <Pressable key={s} className="option">{s}</Pressable>
           ))}
           <input className="field" placeholder="หมายเหตุ (ลองพิมพ์ แผ่นจะหลบคีย์บอร์ด)" />
+          <Pressable className="link" onClick={() => setPicker(true)}>เลือกขนส่ง (แผ่นซ้อน)</Pressable>
         </div>
+        <Sheet open={picker} onOpenChange={setPicker} ariaLabel="เลือกขนส่ง" showClose={false}>
+          <div className="stack-sm">
+            {["Flash", "Kerry", "ไปรษณีย์ไทย"].map((s) => (
+              <Pressable key={s} className="option" onClick={() => setPicker(false)}>{s}</Pressable>
+            ))}
+          </div>
+        </Sheet>
       </Sheet>
     </section>
   );

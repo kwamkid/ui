@@ -245,6 +245,12 @@
   transition-duration: calc(var(--drawer-swipe-strength, 1) * var(--m-slow));
 }
 
+/* Sheet opened on top of another: the lower one steps back */
+.m-sheet-popup[data-nested-drawer-open] { filter: brightness(.75); }
+.m-visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .m-sheet-handle {
   flex: none;
   width: 40px;
